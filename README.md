@@ -1,142 +1,57 @@
-# TP_Tableau_HR - EmployeesHR
+# Data-Analytics-avec-Tableau-Public - EmployeesHR
 
-Construire un tableau de bord interactif de gestion des ressources humaines (RH) dans Tableau Public à partir d'un jeu de données d'entreprise.
+Tableau de bord RH interactif dans Tableau Public à partir d'un jeu de données d'entreprise.
 
 ## 🔗 Dashboard en ligne
 
-**Voir le dashboard sur Tableau Public :**
 https://public.tableau.com/app/profile/rachid.ait5509/viz/TPHR/EmployeesHR?publish=yes
 
-## 📁 Structure du projet
+## 📁 Fichiers
 
 | Fichier | Description |
 |---------|-------------|
-| [TP_HR_1.pptx](./TP_HR_.pptx) | Présentation du TP - TP HR |
-| [Employees HR.pdf](./Employees HR.pdf) | Export PDF du dashboard EmployeesHR |
+| [TP HR.pptx](./TP%20HR.pptx) | Présentation du TP |
+| [Employees HR.pdf](./Employees%20HR.pdf) | Export PDF du dashboard |
 | [README.md](./README.md) | Ce fichier |
 
-## 📋 Prérequis et Données
+## 📋 Données
 
-**Logiciel :** Installer Tableau Public (version gratuite)
+`HR_dataset.xlsx` - 22 211 employés, 14 colonnes :
+`Id, Complete Name, Department, Employement Status, Location, Terminated, Age, Birthdate, Gender, Hire Date, Jobtitle, Location City, Location State, Termdate`
 
-**Jeu de données :** Un fichier de données RH (Excel ou CSV) comportant les colonnes suivantes :
-`ID, Name, Department, Employment Status (active/terminated), State, City, Age, Hire Date, Gender`
+Rôle géographique attribué à `Location City` et `Location State`.
 
-## 🛠️ Méthodologie - Étapes réalisées
+## 🛠️ Étapes réalisées
 
-### Étape 1 : Importation et Connexion aux Données
-- Ouverture de Tableau Public et importation du fichier Excel ou CSV
-- Vérification des types de données
-- Attribution du rôle géographique aux colonnes City et State (icône de globe) pour pouvoir les cartographier
-- Distinction Dimensions (champs qualitatifs/bleus) vs Mesures (champs quantitatifs/verts)
+1. **Importation** - Import Excel dans Tableau Public, vérification types, Dimensions (bleu) vs Mesures (vert)
+2. **KPI** - Effectif Total, Employés Actifs, Nombre de Départements
+3. **Graphiques** - Bar Chart par Département, Map par État, Tree Map par Ville, Line Chart par Hire Date + Trendline, Histogramme par Âge
+4. **Dashboard** - 3 KPI en haut, 5 graphiques en grille, « Use as Filter », Filtre Gender : Tout / Male / Female / Non-Conforming
+5. **Publication** - Tableau Public + export PDF / PowerPoint
 
-### Étape 2 : Création des Indicateurs Clés (KPI / Header Metrics)
-Création de trois feuilles individuelles pour afficher les chiffres clés :
+## 📊 Résultats vérifiés avec Excel
 
-| KPI | Méthode | Valeur obtenue |
-|-----|---------|----------------|
-| KPI 1 - Effectif Total | Glisser ID sur Texte, fonction COUNT (ou Employee Count) | 22 211 |
-| KPI 2 - Employés Actifs | Même feuille, Filtre Employment Status = active | 19 987 |
-| KPI 3 - Nombre de Départements | Glisser Department sur Texte, COUNT DISTINCT | 13 |
+| KPI | Valeur |
+|-----|--------|
+| Effectif Total | 22 211 |
+| Employés Actifs | 19 987 |
+| Nombre de Départements | 13 |
 
-### Étape 3 : Création des Graphiques de Visualisation
+**Par Département :** Engineering 6 686, Accounting 3 333, Sales 1 832, Human Resources 1 807, Training 1 691, Services 1 685, Business Development 1 641, Research and Development 1 084, Support 954, Product Management 641, Marketing 494, Legal 311, Auditing 52
 
-**1. Graphique en barres (Bar Chart) - Effectif par Département :**
-- Department en lignes et Employee Count en colonnes
-- Tri décroissant par étiquettes de valeurs
+**Par État :** Ohio 18 024, Pennsylvania 1 114, Illinois 868, Indiana 699, Michigan 673, Kentucky 451, Wisconsin 382
 
-**2. Carte géographique (Map Chart) - Distribution par État :**
-- State et Employee Count pour générer une carte choroplèthe
-- Menu Map > Edit Locations (ex. United States)
+**Top Villes :** Cleveland 16 871, Chicago 351, Philadelphia 325, Pittsburgh 293, Cincinnati 285
 
-**3. Carte arborescente (Tree Map) - Répartition par Ville :**
-- City et Employee Count - pavés rectangulaires
+**Par Genre :** Male 11 286, Female 10 320, Non-Conforming 605
 
-**4. Courbe de tendance (Line Chart) - Évolutions des Recrutements :**
-- Hire Date (par année) en colonnes et Employee Count en lignes
-- Ligne de tendance (Trendline) via Analytics
+**Recrutements par année :** 2000: 220, 2001: 1 122, 2002: 1 067, 2003: 1 142, 2004: 1 135, 2005: 1 097, 2006: 1 118, 2007: 1 089, 2008: 1 107, 2009: 1 140, 2010: 1 099, 2011: 1 101, 2012: 1 103, 2013: 1 105, 2014: 1 053, 2015: 1 059, 2016: 1 121, 2017: 1 091, 2018: 1 147, 2019: 1 083, 2020: 1 012
 
-**5. Histogramme - Distribution par Tranches d'Âge :**
-- Mesure Age -> Histogramme
-- Taille des intervalles (Bins) à 4 ou 10 ans
+**Âge :** 20 à 57 ans, moyenne 38.2, médiane 38. Location : HQ 16 715, Remote 5 496
 
-### Étape 4 : Assemblage et Interactivité du Tableau de Bord (Dashboard)
-- Dashboard : placer les 3 KPI dans un bloc supérieur
-- Agencer le Bar Chart, le Map Chart, le Tree Map, le Line Chart et l'Histogramme dans la grille
-- Configuration du filtrage croisé
-- Activation de l'option « Use as Filter » (icône d'entonnoir) sur le graphique par département ou sur la carte géographique
-- Test d'interactivité : le clic sur un département ou un État met à jour automatiquement les autres visuels et KPI
-- Filtre Gender : Tout / Homme / Femme
+## 🛠️ Outils
 
-### Étape 5 : Exporter et Publier
-- Enregistrer et publier sur Tableau Public pour obtenir une URL interactive partageable
-- Exporter en PDF ou PowerPoint pour simuler une présentation
-
-## 📊 Résultats - EmployeesHR
-
-### KPIs
-- Effectif Total : 22 211
-- Employés Actifs : 19 987
-- Nombre de Départements : 13
-
-### Effectif par Département
-- Engineering : 6 686
-- Accounting : 3 333
-- Sales : 1 832
-- Human Resources : 1 807
-- Training : 1 691
-- Services : 1 685
-- Business Development : 1 641
-- Research and Development : 1 084
-- Support : 954
-- Product Management : 641
-- Marketing : 494
-- Legal : 311
-- Auditing : 52
-
-### Distribution par État
-- Pennsylvania : 1 114
-- Michigan : 673
-- Wisconsin : 382
-
-### Répartition par Ville (Tree Map)
-- Cleveland : 16 871
-
-### Évolution des Recrutements (Hire Date)
-- 2001 : 220
-- 2003 : 1 059
-- 2005 : 1 053
-- 2007 : 1 067
-- 2009 : 1 083
-- 2011 : 1 089
-- 2013 : 1 099
-- 2015 : 1 122
-
-### Distribution par Âge (Histogramme)
-- 20 ans : 2 284
-- 24 ans : 2 364
-- 28 ans : 2 379
-- 32 ans : 2 539
-- 36 ans : 2 434
-- 40 ans : 2 344
-- 44 ans : 2 354
-- 48 ans : 2 421
-- 52 ans : 2 392
-- 56 ans : 700
-
-## 🛠️ Outils utilisés
-
-| Outil | Utilisation |
-|-------|-------------|
-| Tableau Desktop / Tableau Public | Création des feuilles et du dashboard |
-| Tableau Public | Publication et partage en ligne |
-| PowerPoint | Présentation TP_HR_1.pptx |
-| Excel / CSV | Source de données Employees HR |
-
-## 📸 Screenshots
-
-<img width="783" height="365" alt="image" src="https://github.com/user-attachments/assets/6f3ffce1-f397-432a-afa0-f33e91777c74" />
-
+Tableau Public, Excel, PowerPoint
 
 ## ✍️ Auteur
 
