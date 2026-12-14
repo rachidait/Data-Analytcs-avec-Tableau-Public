@@ -135,13 +135,8 @@ Création de trois feuilles individuelles pour afficher les chiffres clés :
 
 ## 📸 Screenshots
 
-![Dashboard EmployeesHR](screenshots/dashboard-1.png)
+<img width="783" height="365" alt="image" src="https://github.com/user-attachments/assets/6f3ffce1-f397-432a-afa0-f33e91777c74" />
 
-## ▶️ Comment ouvrir le projet
-
-1. Télécharger `TPHR.twbx` - double-cliquer pour l'ouvrir avec Tableau Desktop / Tableau Reader
-2. Ouvrir `TP_HR_1.pptx` avec PowerPoint pour la présentation
-3. Ou cliquer sur le lien Tableau Public ci-dessus
 
 ## ✍️ Auteur
 
