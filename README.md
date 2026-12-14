@@ -12,8 +12,7 @@ https://public.tableau.com/app/profile/rachid.ait5509/viz/TPHR/EmployeesHR?publi
 | Fichier | Description |
 |---------|-------------|
 | [TP_HR_1.pptx](./TP_HR_.pptx) | Présentation du TP - TP HR |
-| [TPHR.twbx](./TPHR.twbx) | Fichier Tableau Packaged Workbook - contient les feuilles, le dashboard et les données |
-| [data/Employees_HR_1.pdf](./Employees HR.pdf) | Export PDF du dashboard EmployeesHR |
+| [Employees HR.pdf](./Employees HR.pdf) | Export PDF du dashboard EmployeesHR |
 | [README.md](./README.md) | Ce fichier |
 
 ## 📋 Prérequis et Données
