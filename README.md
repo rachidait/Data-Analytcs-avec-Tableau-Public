@@ -53,6 +53,10 @@ Rôle géographique attribué à `Location City` et `Location State`.
 
 Tableau Public, Excel, PowerPoint
 
+## 📸 Screenshots
+
+<img width="834" height="388" alt="image" src="https://github.com/user-attachments/assets/3988e4fa-fc63-4aac-a626-7c180c0be549" />
+
 ## ✍️ Auteur
 
 **Rachid Ait Brahim**
